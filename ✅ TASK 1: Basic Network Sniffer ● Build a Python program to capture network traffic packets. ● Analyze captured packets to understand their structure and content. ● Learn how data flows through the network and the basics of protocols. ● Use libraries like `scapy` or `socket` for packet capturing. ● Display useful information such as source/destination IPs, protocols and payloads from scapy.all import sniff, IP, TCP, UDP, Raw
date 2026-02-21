@@ -1,0 +1,34 @@
+def packet_handler(packet):
+
+    # IP layer 
+    if packet.haslayer(IP):
+
+        src_ip = packet[IP].src
+        dst_ip = packet[IP].dst
+
+        print("\n--- NEW PACKET ---")
+        print("Source IP:", src_ip)
+        print("Destination IP:", dst_ip)
+
+        # TCP
+        if packet.haslayer(TCP):
+            print("Protocol: TCP")
+            print("Port:", packet[TCP].sport, "->", packet[TCP].dport)
+
+        # UDP
+        elif packet.haslayer(UDP):
+            print("Protocol: UDP")
+            print("Port:", packet[UDP].sport, "->", packet[UDP].dport)
+
+        # Payload varsa
+        if packet.haslayer(Raw):
+            print("Payload:", packet[Raw].load)
+
+
+print("Sniffer started... CTRL+C to stop")
+
+sniff(
+    iface="wlan0",   # wifi interface
+    prn=packet_handler,
+    store=False
+)
